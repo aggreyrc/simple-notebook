@@ -127,22 +127,21 @@ public class MainActivity extends AppCompatActivity {
     }
 
     @Override
-    public boolean onContextItemSelected(MenuItem item){
-        if(item.getItemId()==R.id.optionDelete){
-            AdapterView.AdapterContextMenuInfo info = (AdapterView.AdapterContextMenuInfo) item.getMenuInfo();
-            int index = info.position;
-            switch(item.getItemId()){
-                case R.id.optionDelete:
-                {
-                    note_details.remove(index);
-                    adapter.notifyDataSetChanged();
-                    listView.setAdapter(adapter);
-                    Toast.makeText(getApplicationContext(),"Deleted!",Toast.LENGTH_LONG).show();
-                } break;
-            }
+    public boolean onContextItemSelected(MenuItem item) {
+        AdapterView.AdapterContextMenuInfo info = (AdapterView.AdapterContextMenuInfo) item.getMenuInfo();
+        int index = info.position;
+        int itemId = item.getItemId();
+
+        // Use if-else instead of switch
+        if (itemId == R.id.optionDelete) {
+            note_details.remove(index);
+            adapter.notifyDataSetChanged();
+            // No need to reset the adapter; notifyDataSetChanged() is sufficient
+            Toast.makeText(getApplicationContext(), "Deleted!", Toast.LENGTH_LONG).show();
+            return true;
         }
 
-        return true;
+        return super.onContextItemSelected(item);
     }
     @Override
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
